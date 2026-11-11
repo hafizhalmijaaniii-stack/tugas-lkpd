@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>LKPD JavaScript — String, Number & Konversi Data</title>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #121c2d;
+      --surface-2: #18253a;
+      --text: #edf3fb;
+      --muted: #a9b7ca;
+      --line: rgba(190, 207, 230, .15);
+      --accent: #78dcca;
+      --accent-2: #f2c879;
+      --code: #09111d;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11,17,32,.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .04em;
+      font-size: .95rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .navlinks a {
+      white-space: nowrap;
+    }
+
+    .navlinks a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 960px;
+      margin: auto;
+      padding: 36px 22px 80px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,220,202,.17), transparent 34%),
+        linear-gradient(135deg, #18263b, #101827 70%);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+      margin: 14px 0;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .student {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .student div {
+      background: rgba(5,12,23,.38);
+      border: 1px solid var(--line);
+      padding: 13px 15px;
+      border-radius: 13px;
+    }
+
+    .student small {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      margin-bottom: 4px;
+    }
+
+    .student strong {
+      font-size: .95rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: .78rem;
+    }
+
+    .section {
+      margin-top: 26px;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .letter {
+      flex: 0 0 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #0b1723;
+      background: var(--accent);
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: -.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 3px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 24px 0 8px;
+    }
+
+    p {
+      margin: 8px 0 14px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .answer {
+      margin: 12px 0;
+      padding: 15px 17px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: rgba(120,220,202,.075);
+    }
+
+    .answer b {
+      color: var(--accent);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    pre {
+      overflow-x: auto;
+      background: var(--code);
+      color: #dce8f5;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, monospace;
+    }
+
+    .output {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: .9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 700;
+      background: rgba(120,220,202,.05);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini {
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .mini h3 {
+      margin: 0 0 7px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 38px 12px 0;
+      font-size: .82rem;
+    }
+
+    .backtop {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .navlinks {
+        width: 100%;
+        padding-bottom: 2px;
+      }
+
+      .student,
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 20px 14px 55px;
+      }
+
+      .hero {
+        border-radius: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: #172033;
+      }
+
+      .topbar {
+        display: none;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hero,
+      .section {
+        background: white;
+        color: #172033;
+        border: 1px solid #bbb;
+        break-inside: avoid;
+      }
+
+      .hero p,
+      .sub,
+      .note,
+      .student small,
+      .footer {
+        color: #555;
+      }
+
+      .student div,
+      .mini,
+      .answer,
+      pre {
+        background: #f5f7fa;
+        color: #172033;
+      }
+
+      .answer b,
+      th,
+      .eyebrow {
+        color: #087b69;
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+
+      .navlinks {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#atas">LKPD<span>.</span>JS</a>
+
+      <div class="navlinks">
+        <a href="#tujuan">Tujuan</a>
+        <a href="#aktivitas1">Aktivitas 1</a>
+        <a href="#aktivitas2">Aktivitas 2</a>
+        <a href="#aktivitas3">Aktivitas 3</a>
+        <a href="#kasir">Kasir</a>
+        <a href="#tantangan">Tantangan</a>
+        <a href="#refleksi">Refleksi</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="atas">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow">
+        Lembar Kerja Peserta Didik · JavaScript
+      </div>
+
+      <h1>String, Number &amp; Konversi Data</h1>
+
+      <p>
+        Mempelajari tipe data, memahami hasil dari
+        <code>prompt()</code>, dan membuat program input
+        serta perhitungan sederhana menggunakan JavaScript.
+      </p>
+
+      <div class="student">
+        <div>
+          <small>Nama</small>
+          <strong>Hafizh Al Mijaani</strong>
+        </div>
+
+        <div>
+          <small>Kelas</small>
+          <strong>X PPLG 2</strong>
+        </div>
+
+        <div>
+          <small>Tanggal</small>
+          <strong>29 Oktober 2026</strong>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span class="pill">SMKN 1 GARUT</span>
+        <span class="pill">Dasar-Dasar PPLG dan Gim</span>
+        <span class="pill">Alokasi waktu: 2 × 45 menit</span>
+      </div>
+    </section>
+
+    <!-- A -->
+    <section class="section" id="tujuan">
+      <div class="section-head">
+        <div class="letter">A</div>
+        <div>
+          <h2>Tujuan Pembelajaran</h2>
+          <div class="sub">Kemampuan yang ingin dicapai</div>
+        </div>
+      </div>
+
+      <p>
+        Setelah menyelesaikan LKPD ini, peserta didik
+        diharapkan mampu:
+      </p>
+
+      <ol>
+        <li>Membedakan tipe data String dan Number.</li>
+        <li>Menjelaskan bahwa prompt() menghasilkan data bertipe String.</li>
+        <li>Menggunakan fungsi Number() dan String().</li>
+        <li>Menganalisis kesalahan akibat tipe data.</li>
+        <li>Membuat program input dan perhitungan sederhana.</li>
+      </ol>
+    </section>
+
+    <!-- B -->
+    <section class="section" id="petunjuk">
+      <div class="section-head">
+        <div class="letter">B</div>
+        <div>
+          <h2>Petunjuk Kerja</h2>
+          <div class="sub">Langkah pengerjaan LKPD</div>
+        </div>
+      </div>
+
+      <ol>
+        <li>Kerjakan dan prediksi hasil sebelum menjalankan kode.</li>
+        <li>Jalankan kode, kemudian amati hasilnya.</li>
+        <li>Bandingkan hasil program dengan prediksi.</li>
+        <li>Diskusikan temuan melalui Think Pair Share.</li>
+        <li>Simpan file dengan nama lkpd_string_number_hafizh.js.</li>
+      </ol>
+
+      <p class="note">
+        Catatan: jawaban di bawah merupakan contoh jawaban lengkap.
+        Pada bagian refleksi dan penilaian diri, sesuaikan dengan
+        pengalaman belajarmu sendiri.
+      </p>
+    </section>
+
+    <!-- C -->
+    <section class="section" id="aktivitas1">
+      <div class="section-head">
+        <div class="letter">C</div>
+        <div>
+          <h2>Aktivitas 1 — Eksperimen 10 + 20</h2>
+          <div class="sub">Prediksi sebelum menjalankan program</div>
+        </div>
+      </div>
+
+      <pre><code>let a = "10";
+let b = "20";
+console.log(a + b);</code></pre>
+
+      <div class="answer">
+        <b>1. Apa output program?</b><br>
+        <span class="output">1020</span>
+      </div>
+
+      <div class="answer">
+        <b>2. Mengapa hasil tersebut terjadi?</b><br>
+        Karena variabel a dan b berisi String.
+        Operator + pada dua String akan menggabungkan teks,
+        bukan menjumlahkan nilainya.
+      </div>
+
+      <div class="answer">
+        <b>3. Apakah a dan b bertipe Number?</b><br>
+        Tidak. Keduanya bertipe String karena nilai 10
+        dan 20 ditulis di dalam tanda kutip.
+      </div>
+
+      <div class="answer">
+        <b>4. Apakah prediksi benar? Jelaskan.</b><br>
+        Ya, jika prediksi awalnya adalah 1020.
+        Hasil tersebut membuktikan bahwa JavaScript
+        menggabungkan dua String ketika menggunakan operator +.
+      </div>
+    </section>
+
+    <!-- D -->
+    <section class="section" id="aktivitas2">
+      <div class="section-head">
+        <div class="letter">D</div>
+        <div>
+          <h2>Aktivitas 2 — Menemukan Tipe Data</h2>
+          <div class="sub">Menggunakan operator typeof</div>
+        </div>
+      </div>
+
+      <pre><code>let nama = "Asep";
+let umur = 16;
+console.log(typeof nama);
+console.log(typeof umur);</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variabel</th>
+              <th>Prediksi</th>
+              <th>Hasil typeof</th>
+              <th>Kesimpulan</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>nama</td>
+              <td>String</td>
+              <td>string</td>
+              <td>Berisi teks.</td>
+            </tr>
+
+            <tr>
+              <td>umur</td>
+              <td>Number</td>
+              <td>number</td>
+              <td>Berisi angka.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="answer">
+        <b>Temuan: Apa perbedaan String dan Number?</b><br>
+        String digunakan untuk menyimpan teks atau kumpulan
+        karakter, sedangkan Number digunakan untuk menyimpan
+        nilai angka yang dapat digunakan dalam operasi matematika.
+        Contohnya, "16" adalah String, sedangkan 16 adalah Number.
+      </div>
+    </section>
+
+    <!-- E -->
+    <section class="section" id="aktivitas3">
+      <div class="section-head">
+        <div class="letter">E</div>
+        <div>
+          <h2>Aktivitas 3 — Konversi String menjadi Number</h2>
+          <div class="sub">Menggunakan Number()</div>
+        </div>
+      </div>
+
+      <p>
+        Program diperbaiki dengan mengonversi kedua variabel
+        menjadi Number sebelum dijumlahkan.
+      </p>
+
+      <pre><code>let a = "10";
+let b = "20";
+let hasil = Number(a) + Number(b);
+console.log(hasil);</code></pre>
+
+      <div class="answer">
+        <b>Hasil program:</b>
+        <span class="output">30</span>
+      </div>
+    </section>
+
+    <!-- F -->
+    <section class="section" id="kasir">
+      <div class="section-head">
+        <div class="letter">F</div>
+        <div>
+          <h2>Aktivitas 4 — Program Kasir Sederhana</h2>
+          <div class="sub">Input harga dan jumlah barang</div>
+        </div>
+      </div>
+
+      <p>
+        Program lengkap untuk meminta harga dan jumlah barang,
+        mengonversi input menjadi Number, lalu menghitung
+        total belanja.
+      </p>
+
+      <pre><code>let harga = Number(prompt("Masukkan harga: "));
+let jumlah = Number(prompt("Masukkan jumlah: "));
+let total = harga * jumlah;
+console.log("Total belanja = " + total);</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Input Uji</th>
+              <th>Nilai</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Harga</td>
+              <td>Rp15.000</td>
+            </tr>
+
+            <tr>
+              <td>Jumlah</td>
+              <td>2 barang</td>
+            </tr>
+
+            <tr>
+              <td>Total seharusnya</td>
+              <td>Rp30.000</td>
+            </tr>
+
+            <tr>
+              <td>Total program</td>
+              <td>Rp30.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="answer">
+        <b>Penjelasan:</b><br>
+        Operator perkalian (*) mengalikan harga satu barang
+        dengan jumlah barang. Jadi, Rp15.000 × 2 = Rp30.000.
+      </div>
+    </section>
+
+    <!-- G -->
+    <section class="section" id="tantangan">
+      <div class="section-head">
+        <div class="letter">G</div>
+        <div>
+          <h2>Tantangan — Program Hitung Nilai</h2>
+          <div class="sub">Menghitung rata-rata tugas, UTS, dan UAS</div>
+        </div>
+      </div>
+
+      <pre><code>let tugas = Number(prompt("Masukkan nilai tugas: "));
+let uts = Number(prompt("Masukkan nilai UTS: "));
+let uas = Number(prompt("Masukkan nilai UAS: "));
+
+let rataRata = (tugas + uts + uas) / 3;
+console.log("Nilai rata-rata = " + rataRata);</code></pre>
+
+      <h3>Algoritma saya</h3>
+
+      <ol>
+        <li>Meminta pengguna memasukkan nilai tugas, UTS, dan UAS melalui prompt().</li>
+        <li>Mengonversi setiap input dari String menjadi Number menggunakan Number().</li>
+        <li>Menjumlahkan ketiga nilai tersebut.</li>
+        <li>Membagi hasil penjumlahan dengan 3, lalu menampilkan nilai rata-rata.</li>
+      </ol>
+    </section>
+
+    <!-- H -->
+    <section class="section" id="thinkpairshare">
+      <div class="section-head">
+        <div class="letter">H</div>
+        <div>
+          <h2>Think — Pair — Share</h2>
+          <div class="sub">Memahami konsep melalui diskusi</div>
+        </div>
+      </div>
+
+      <div class="answer">
+        <b>1. Mengapa prompt() perlu dikonversi jika hasilnya ingin dihitung?</b><br>
+        Karena prompt() menghasilkan String.
+        Agar input dapat dihitung sebagai angka,
+        nilainya perlu dikonversi menggunakan Number().
+      </div>
+
+      <div class="answer">
+        <b>2. Apa perbedaan "10" dengan 10?</b><br>
+        "10" merupakan String atau teks, sedangkan 10
+        merupakan Number atau angka. String tidak langsung
+        diperlakukan sebagai angka dalam semua operasi matematika.
+      </div>
+
+      <div class="answer">
+        <b>3. Apa yang terjadi jika lupa Number()?</b><br>
+        Input dari prompt() tetap berupa String.
+        Akibatnya, operator + dapat menggabungkan teks,
+        bukan menjumlahkan angka. Operasi lain juga dapat
+        menghasilkan perilaku yang tidak sesuai dengan tujuan program.
+      </div>
+
+      <div class="answer">
+        <b>Pair — Apakah jawaban dengan teman sama? Mengapa bisa berbeda?</b><br>
+        Jawaban dapat berbeda dalam cara penyampaian atau contoh
+        yang digunakan, tetapi konsep utamanya tetap sama.
+        Perbedaan dapat terjadi karena pemahaman dan hasil
+        prediksi setiap orang berbeda.
+      </div>
+
+      <div class="answer">
+        <b>Share — Satu temuan penting</b><br>
+        Input dari prompt() selalu berupa String, sehingga
+        perlu dikonversi menjadi Number apabila akan digunakan
+        untuk perhitungan matematika.
+      </div>
+    </section>
+
+    <!-- I -->
+    <section class="section" id="refleksi">
+      <div class="section-head">
+        <div class="letter">I</div>
+        <div>
+          <h2>Refleksi 3–2–1</h2>
+          <div class="sub">Contoh refleksi pembelajaran</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="mini">
+          <h3>3 hal yang saya pahami</h3>
+          <ol>
+            <li>Perbedaan String dan Number.</li>
+            <li>Fungsi prompt() menghasilkan String.</li>
+            <li>Cara mengubah String menjadi Number menggunakan Number().</li>
+          </ol>
+        </div>
+
+        <div class="mini">
+          <h3>2 hal yang masih membingungkan</h3>
+          <ol>
+            <li>Perbedaan penggunaan Number() dan String() dalam program yang lebih kompleks.</li>
+            <li>Penanganan input kosong atau input yang bukan angka.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="answer">
+        <b>1 hal yang ingin saya coba pada program berikutnya:</b><br>
+        Membuat program kasir sederhana yang dapat menghitung
+        total beberapa barang sekaligus dan menampilkan hasilnya
+        dengan format mata uang rupiah.
+      </div>
+    </section>
+
+    <!-- J -->
+    <section class="section" id="penilaian">
+      <div class="section-head">
+        <div class="letter">J</div>
+        <div>
+          <h2>Penilaian Diri</h2>
+          <div class="sub">Contoh pengisian — sesuaikan dengan kemampuan sebenarnya</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pernyataan</th>
+              <th>Penilaian contoh</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Saya dapat membedakan String dan Number.</td>
+              <td>Ya</td>
+            </tr>
+
+            <tr>
+              <td>Saya memahami prompt() menghasilkan String.</td>
+              <td>Ya</td>
+            </tr>
+
+            <tr>
+              <td>Saya dapat menggunakan Number().</td>
+              <td>Ya</td>
+            </tr>
+
+            <tr>
+              <td>Saya dapat menggunakan String().</td>
+              <td>Ya</td>
+            </tr>
+
+            <tr>
+              <td>Saya dapat menemukan kesalahan tipe data.</td>
+              <td>Ya</td>
+            </tr>
+
+            <tr>
+              <td>Saya dapat membuat program input dan hitung sederhana.</td>
+              <td>Ya</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- K -->
+    <section class="section" id="rubrik">
+      <div class="section-head">
+        <div class="letter">K</div>
+        <div>
+          <h2>Rubrik Penilaian Praktik</h2>
+          <div class="sub">Kriteria penilaian dari LKPD</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>4 — Sangat Baik</th>
+              <th>3 — Baik</th>
+              <th>2 — Cukup</th>
+              <th>1 — Perlu Bimbingan</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Tipe data</td>
+              <td>Menjelaskan dan memberi contoh.</td>
+              <td>Membedakan String/Number.</td>
+              <td>Masih ada kekeliruan.</td>
+              <td>Belum memahami.</td>
+            </tr>
+
+            <tr>
+              <td>Konversi</td>
+              <td>Tepat dan mandiri.</td>
+              <td>Benar dengan sedikit arahan.</td>
+              <td>Beberapa kesalahan.</td>
+              <td>Belum mampu.</td>
+            </tr>
+
+            <tr>
+              <td>Program</td>
+              <td>Berjalan benar dan rapi.</td>
+              <td>Sedikit kesalahan.</td>
+              <td>Berjalan sebagian.</td>
+              <td>Belum berjalan.</td>
+            </tr>
+
+            <tr>
+              <td>Pemecahan masalah</td>
+              <td>Menemukan dan memperbaiki error.</td>
+              <td>Mampu dengan sedikit bantuan.</td>
+              <td>Perlu banyak bantuan.</td>
+              <td>Belum mampu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Catatan Guru</h3>
+      <p class="note">
+        Diisi oleh guru setelah pemeriksaan dan penilaian.
+      </p>
+
+      <div style="height:58px;border-bottom:1px dashed var(--line)"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>LKPD JavaScript — String, Number & Konversi Data</p>
+      <p>Hafizh Al Mijaani · X PPLG 2 · SMKN 1 GARUT</p>
+      <a class="backtop" href="#atas">Kembali ke atas ↑</a>
+    </footer>
+
+  </main>
+
+</body>
+</html>
