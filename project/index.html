@@ -1,1 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMART VOUCHER - Mini ISP Sekolah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">TEFA TKJ • MINI ISP</span>
+      <h1>SMART VOUCHER</h1>
+      <p>Sistem Kasir & Struk Pembelian Internet Sekolah</p>
+    </div>
 
+    <div class="receipt-card" id="struk-container">
+      <div class="receipt-top">
+        <h2>STRUK TRANSAKSI</h2>
+        <p class="kode" id="kode-transaksi">-</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-group">
+        <div class="row">
+          <span>Nama Pelanggan</span>
+          <strong id="nama-pelanggan">-</strong>
+        </div>
+        <div class="row">
+          <span>Panjang Karakter Nama</span>
+          <strong id="panjang-nama">-</strong>
+        </div>
+        <div class="row">
+          <span>Kelas</span>
+          <strong id="kelas-pelanggan">-</strong>
+        </div>
+        <div class="row">
+          <span>Jenis Voucher</span>
+          <strong id="jenis-voucher">-</strong>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-group">
+        <div class="row">
+          <span>Harga Satuan</span>
+          <span id="harga-voucher">Rp0</span>
+        </div>
+        <div class="row">
+          <span>Jumlah Beli</span>
+          <span id="jumlah-voucher">0</span>
+        </div>
+        <div class="row">
+          <span>Subtotal</span>
+          <span id="subtotal">Rp0</span>
+        </div>
+        <div class="row discount">
+          <span>Diskon (5%)</span>
+          <span id="diskon">- Rp0</span>
+        </div>
+        <div class="row">
+          <span>Biaya Administrasi</span>
+          <span id="biaya-admin">Rp0</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="total-section">
+        <div class="row total">
+          <span>TOTAL PEMBAYARAN</span>
+          <span id="total-bayar">Rp0</span>
+        </div>
+        <div class="row">
+          <span>Uang Pembayaran</span>
+          <span id="uang-bayar">Rp0</span>
+        </div>
+        <div class="row change">
+          <span>Uang Kembalian</span>
+          <strong id="uang-kembalian">Rp0</strong>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="summary-box" id="ringkasan-transaksi">
+        Menunggu input transaksi...
+      </div>
+
+      <div class="footer-note">
+        Terima kasih telah menggunakan layanan Mini ISP Sekolah.<br>
+        Simpan struk ini sebagai bukti pembayaran yang sah.
+      </div>
+    </div>
+  </div>
+
+  <!-- Menghubungkan JavaScript Eksternal -->
+  <script src="script.js"></script>
+</body>
+  </html>
