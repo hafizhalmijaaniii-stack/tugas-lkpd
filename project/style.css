@@ -1,1 +1,140 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
+body {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #0284c7;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.header h1 {
+  font-size: 26px;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.header p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.receipt-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+}
+
+.receipt-top {
+  text-align: center;
+}
+
+.receipt-top h2 {
+  font-size: 16px;
+  color: #334155;
+  letter-spacing: 1px;
+}
+
+.kode {
+  display: inline-block;
+  margin-top: 6px;
+  background-color: #f1f5f9;
+  color: #0284c7;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px dashed #94a3b8;
+}
+
+.divider {
+  border-top: 1px dashed #cbd5e1;
+  margin: 16px 0;
+}
+
+.info-group .row,
+.total-section .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.info-group .row span:first-child,
+.total-section .row span:first-child {
+  color: #64748b;
+}
+
+.discount span:last-child {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.total-section .total {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  background-color: #f8fafc;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.total-section .total span:first-child {
+  color: #0f172a;
+}
+
+.total-section .change strong {
+  color: #0284c7;
+  font-size: 16px;
+}
+
+.summary-box {
+  background-color: #f0f9ff;
+  border-left: 4px solid #0284c7;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #0369a1;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.footer-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.5;
+  }
